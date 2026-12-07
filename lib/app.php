@@ -8,7 +8,7 @@ ini_set('display_errors', '0');
 date_default_timezone_set('Asia/Tokyo');
 
 define('APP_NAME', 'IPC アサイン');
-define('APP_VERSION', '1.0.0');
+define('APP_VERSION', '1.0.1');
 define('APP_REPO', 'IPC-Develop/ipc-assign');   // 更新の確認先(GitHub Releases)
 define('APP_ZIP', 'ipc-assign');                 // 配布 ZIP の名前(ipc-assign-1.0.0.zip)
 define('DATA_DIR', dirname(__DIR__) . '/data');

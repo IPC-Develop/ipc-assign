@@ -61,6 +61,8 @@ textarea{resize:vertical}
 .check input{width:auto}
 .inline{display:inline-flex;gap:.4rem;align-items:center;flex-wrap:wrap;margin:0}
 .inline select,.inline input{width:auto}
+.list td select{width:auto;max-width:100%}
+.list td input.short{width:8rem}
 .filters{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:.9rem}
 .filters input[type=search]{max-width:22rem}.filters select,.filters input[type=month]{width:auto}
 .logo-row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
