@@ -1,0 +1,8 @@
+# IPC アサイン
+DirectoryIndex index.php
+Options -Indexes
+
+# 検索エンジンに載せない
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>

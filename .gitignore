@@ -1,0 +1,5 @@
+# 利用者のデータ・設定は配布物にも Git にも含めない
+/data/*
+!/data/.htaccess
+/lib/config.php
+/dist/
