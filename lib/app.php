@@ -8,7 +8,9 @@ ini_set('display_errors', '0');
 date_default_timezone_set('Asia/Tokyo');
 
 define('APP_NAME', 'IPC アサイン');
-define('APP_VERSION', '1.0.1');
+define('APP_VERSION', '1.0.2');
+// 不具合報告・ご要望の受付ページ(アプリ名と版を入れた状態で開く)
+function report_url() { return 'https://ipc-japan.com/report/?app=assign&ver=' . rawurlencode(APP_VERSION); }
 define('APP_REPO', 'IPC-Develop/ipc-assign');   // 更新の確認先(GitHub Releases)
 define('APP_ZIP', 'ipc-assign');                 // 配布 ZIP の名前(ipc-assign-1.0.0.zip)
 define('DATA_DIR', dirname(__DIR__) . '/data');
@@ -611,7 +613,7 @@ function layout_start($title, $active = '', $bodyClass = '')
 function layout_end()
 {
     echo '<footer class="foot">' . (setting('company_name') !== '' ? h(setting('company_name')) . ' · ' : '')
-        . '<a href="' . h(url('about')) . '">' . APP_NAME . ' ' . APP_VERSION . ' · 利用規約</a></footer></main>';
+        . '<a href="' . h(url('about')) . '">' . APP_NAME . ' ' . APP_VERSION . ' · 利用規約</a> · <a href="' . h(report_url()) . '" target="_blank" rel="noopener">不具合報告・ご要望</a></footer></main>';
     if (me()) { echo '</div>'; }
     echo '</body></html>';
 }
