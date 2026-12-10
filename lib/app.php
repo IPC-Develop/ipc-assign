@@ -1,6 +1,6 @@
 <?php
 // IPC アサイン — SES・派遣会社向けの案件・人材・契約・稼働精算・請求・支払の管理(共通部分)
-// 配布元:https://github.com/IPC-Develop/ipc-assign (無保証。利用規約.txt を参照)
+// 配布元:https://github.com/IPC-Develop/ipc-assign-release (無保証。利用規約.txt を参照)
 // PHP 7.4 以上 + PDO SQLite で動く。データは data/assign.sqlite に保存する。
 if (!defined('IPCAS')) { http_response_code(403); exit; }
 
@@ -8,10 +8,10 @@ ini_set('display_errors', '0');
 date_default_timezone_set('Asia/Tokyo');
 
 define('APP_NAME', 'IPC アサイン');
-define('APP_VERSION', '1.0.2');
+define('APP_VERSION', '1.0.3');
 // 不具合報告・ご要望の受付ページ(アプリ名と版を入れた状態で開く)
 function report_url() { return 'https://ipc-japan.com/report/?app=assign&ver=' . rawurlencode(APP_VERSION); }
-define('APP_REPO', 'IPC-Develop/ipc-assign');   // 更新の確認先(GitHub Releases)
+define('APP_REPO', 'IPC-Develop/ipc-assign-release');   // 更新の確認先(GitHub Releases)
 define('APP_ZIP', 'ipc-assign');                 // 配布 ZIP の名前(ipc-assign-1.0.0.zip)
 define('DATA_DIR', dirname(__DIR__) . '/data');
 define('DB_FILE', DATA_DIR . '/assign.sqlite');

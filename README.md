@@ -34,7 +34,7 @@ PHP と SQLite だけで動くため、一般的なレンタルサーバーや�
 
 ## 設置方法
 
-1. [Releases](https://github.com/IPC-Develop/ipc-assign/releases/latest) から `ipc-assign-x.y.z.zip` をダウンロードして展開します。
+1. [Releases](https://github.com/IPC-Develop/ipc-assign-release/releases/latest) から `ipc-assign-x.y.z.zip` をダウンロードして展開します。
 2. 中身をサーバーの公開フォルダー(例:`public_html/assign/`)にアップロードします。
 3. `data` フォルダーに PHP から書き込みできるようにします(多くのレンタルサーバーでは設定不要です)。
 4. ブラウザで設置した URL を開くと「はじめての設定」が表示されます。
