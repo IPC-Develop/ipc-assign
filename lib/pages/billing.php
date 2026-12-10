@@ -182,7 +182,8 @@ function doc_page($kind)
         . '<div class="row2"><label class="field"><span>発行日</span><input type="date" name="issue_date" value="' . h($d['issue_date']) . '" required></label>'
         . '<label class="field"><span>' . ($kind === 'invoice' ? 'お支払期限' : '支払予定日') . '</span><input type="date" name="due_date" value="' . h($d['due_date']) . '" required></label></div>'
         . '<label class="field"><span>備考(書類に記載)</span><textarea name="note" rows="3" maxlength="1000">' . h($d['note']) . '</textarea></label>'
-        . '<label class="field"><span>状態</span><select name="status">' . options(['draft' => '作成中', 'issued' => $kind === 'invoice' ? '発行済み' : '通知済み'] + ($paid ? ['paid' => doc_statuses($kind)['paid'][0]] : []), $d['status']) . '</select></label>'
+        . ($paid ? '<div class="field"><span>状態</span><div>' . h(doc_statuses($kind)['paid'][0]) . ' <span class="muted small">(変更する場合は、上の「' . h($c['paid']) . '済みを取り消す」を使用してください)</span></div><input type="hidden" name="status" value="paid"></div>'
+            : '<label class="field"><span>状態</span><select name="status">' . options(['draft' => '作成中', 'issued' => $kind === 'invoice' ? '発行済み' : '通知済み'], $d['status']) . '</select></label>')
         . '<button class="btn">保存する</button></form>';
     if (!$paid) {
         echo '<form method="post" action="' . h($act) . '" class="danger-zone" data-confirm="この' . h($c['label']) . 'を削除しますか?(稼働の記録は残り、もう一度作成できます)">' . csrf_field()
@@ -222,7 +223,8 @@ function page_billing_action()
         flash($c['paid'] . '済みを取り消しました。');
     } elseif ($act === 'meta') {
         $is = date_in('issue_date'); $du = date_in('due_date');
-        $st = in_array(post_raw('status'), ['draft', 'issued'], true) || (post_raw('status') === 'paid' && $d['status'] === 'paid') ? post_raw('status') : $d['status'];
+        // 入金(支払)済みの状態は、ここでは変えない(入金日・入金額が残ったまま明細を変更できてしまうため。取り消しは unpaid で行う)
+        $st = $d['status'] === 'paid' ? 'paid' : (in_array(post_raw('status'), ['draft', 'issued'], true) ? post_raw('status') : $d['status']);
         if ($is === '' || $du === '') { flash('発行日と期日を入力してください。', 'ng'); $back(); }
         q('UPDATE ' . $c['table'] . ' SET issue_date = ?, due_date = ?, note = ?, status = ?, updated_at = ? WHERE id = ?', [$is, $du, inp('note', 1000), $st, now(), $id]);
         flash('保存しました。');

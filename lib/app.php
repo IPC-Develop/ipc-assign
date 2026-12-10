@@ -8,7 +8,7 @@ ini_set('display_errors', '0');
 date_default_timezone_set('Asia/Tokyo');
 
 define('APP_NAME', 'IPC アサイン');
-define('APP_VERSION', '1.0.3');
+define('APP_VERSION', '1.0.4');
 // 不具合報告・ご要望の受付ページ(アプリ名と版を入れた状態で開く)
 function report_url() { return 'https://ipc-japan.com/report/?app=assign&ver=' . rawurlencode(APP_VERSION); }
 define('APP_REPO', 'IPC-Develop/ipc-assign-release');   // 更新の確認先(GitHub Releases)
@@ -851,6 +851,8 @@ function http_get($url, $timeout = 10)
     $ua = 'IPC-Assign-Updater/' . APP_VERSION;
     if (function_exists('curl_init')) {
         $ch = curl_init($url);
+        // Windows の PHP は CA 証明書の一覧を持たないことが多いため、Windows の証明書ストアで https の相手を確認する
+        if (PHP_OS_FAMILY === 'Windows' && defined('CURLSSLOPT_NATIVE_CA') && (string)ini_get('curl.cainfo') === '' && (string)ini_get('openssl.cafile') === '') { curl_setopt($ch, CURLOPT_SSL_OPTIONS, CURLSSLOPT_NATIVE_CA); }
         curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 5, CURLOPT_TIMEOUT => $timeout,
             CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_USERAGENT => $ua, CURLOPT_HTTPHEADER => ['Accept: application/vnd.github+json, */*']]);
         $body = curl_exec($ch);
